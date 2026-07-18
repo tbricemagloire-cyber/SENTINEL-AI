@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SENTINEL AI | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #131315;
+            color: #e4e2e4;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass {
+            background: rgba(31, 31, 33, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .scanning-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #adc6ff, transparent);
+            box-shadow: 0 0 10px #adc6ff;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.8; }
+        }
+        .pulse {
+            animation: pulse-dot 2s infinite;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#6a3b00",
+                      "surface-container-highest": "#353437",
+                      "on-surface-variant": "#c1c6d7",
+                      "on-tertiary-container": "#002957",
+                      "on-primary-container": "#00285c",
+                      "background": "#131315",
+                      "inverse-surface": "#e4e2e4",
+                      "surface-container-lowest": "#0e0e10",
+                      "surface-dim": "#131315",
+                      "tertiary-fixed": "#d6e3ff",
+                      "on-secondary": "#4b2800",
+                      "on-tertiary": "#003064",
+                      "on-error-container": "#ffdad6",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed": "#001b3e",
+                      "on-primary-fixed-variant": "#004493",
+                      "outline-variant": "#414755",
+                      "surface-bright": "#39393b",
+                      "on-tertiary-fixed-variant": "#00468d",
+                      "surface-container": "#1f1f21",
+                      "secondary": "#ffbc7c",
+                      "primary-container": "#4b8eff",
+                      "tertiary": "#aac7ff",
+                      "primary-fixed-dim": "#adc6ff",
+                      "secondary-fixed-dim": "#ffb874",
+                      "on-primary-fixed": "#001a41",
+                      "on-primary": "#002e69",
+                      "secondary-fixed": "#ffdcbf",
+                      "on-secondary-container": "#633700",
+                      "surface-variant": "#353437",
+                      "surface-tint": "#adc6ff",
+                      "primary": "#adc6ff",
+                      "surface-container-high": "#2a2a2c",
+                      "surface": "#131315",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed-dim": "#aac7ff",
+                      "secondary-container": "#fe9400",
+                      "inverse-primary": "#005bc1",
+                      "on-secondary-fixed": "#2d1600",
+                      "outline": "#8b90a0",
+                      "inverse-on-surface": "#303032",
+                      "primary-fixed": "#d8e2ff",
+                      "surface-container-low": "#1b1b1d",
+                      "on-surface": "#e4e2e4",
+                      "on-background": "#e4e2e4",
+                      "tertiary-container": "#3e90ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "gutter": "12px",
+                      "edge_margin": "16px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Geist"],
+                      "label-md": ["JetBrains Mono"],
+                      "headline-sm": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Geist"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30">
+<!-- Top AppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface/70 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-edge_margin h-16 transition-opacity duration-200">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary tracking-wider">SENTINEL AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container rounded-full px-4 py-1.5 border border-white/5 items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse"></div>
+<span class="font-label-md text-label-md uppercase text-primary">System Online</span>
+</div>
+<button aria-label="Settings" class="p-2 hover:bg-white/5 rounded-full transition-transform active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto p-4 md:p-6 pb-24 md:pb-6">
+<!-- Main Bento Dashboard -->
+<div class="bento-grid">
+<!-- Status Hero Card -->
+<div class="col-span-12 lg:col-span-8 glass p-6 rounded-xl flex flex-col justify-between min-h-[220px] relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-primary mb-2 uppercase tracking-widest">Global Security Status</p>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-4">Operational Intensity: Optimal</h2>
+<div class="flex flex-wrap gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Active Nodes</span>
+<span class="font-headline-md text-headline-md text-primary">12 / 12</span>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Threat Level</span>
+<span class="font-headline-md text-headline-md text-on-surface">Alpha-Low</span>
+</div>
+<div class="w-px h-10 bg-white/10"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">AI Confidence</span>
+<span class="font-headline-md text-headline-md text-primary">99.4%</span>
+</div>
+</div>
+</div>
+<!-- Subtle Background Graphic -->
+<div class="absolute right-0 bottom-0 w-1/3 h-full opacity-20 pointer-events-none">
+
+</div>
+</div>
+<!-- Alerts Sidebar (Mobile hidden, visible on Desktop) -->
+<div class="col-span-12 lg:col-span-4 glass rounded-xl overflow-hidden flex flex-col">
+<div class="p-4 border-b border-white/5 flex justify-between items-center bg-surface-container-high">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recent Alerts</h3>
+<span class="bg-error-container text-on-error-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tighter">Live Feed</span>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[400px] lg:max-h-[600px] divide-y divide-white/5">
+<!-- Alert Item 1 -->
+<div class="p-4 flex gap-4 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="relative w-16 h-16 rounded overflow-hidden flex-shrink-0 border border-primary/20">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3CIeeDagXL-qak8yTo__L_5HEhuxO3SwTey2Tfh5Vnrg41E1SaDOzshyKAxIC7ff3OY6I-OL77bKn119k396GVoUKOLNTsItFnyOIq02SnUHI-lofdDFApgqBRMH3G0RjIFMEe5NHHbMDTSO32Q1V-U7fww42lWhJ1-opRqWOGGRAA0J2kktexl55H-pRWc6DdSJSfim1ZgQDW8LOq28_NXLUZruY7dBSXjfVPgoponTNDxfNkv9xuxEqC8NW-jb27ufoV3_EgS70"/>
+<div class="absolute inset-0 scanning-line opacity-50"></div>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-primary uppercase">Recognized</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">14:02:11</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Robert Chen</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Level 4 Access • Sector G</p>
+</div>
+</div>
+<!-- Alert Item 2 -->
+<div class="p-4 flex gap-4 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="relative w-16 h-16 rounded overflow-hidden flex-shrink-0 border border-secondary/20">
+<img class="w-full h-full object-cover grayscale opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7Iu3YUG5PEE-l3Awep3w1_o7a4Kbm911RVBWJElY5KHb7Bo7ee_pldXL79ne_SGvZ_zpUXgO-EXqZwX-HOitoOPF6tlufQqvn4LqlIPh1gxSDU84sF60lYzo7bEa-jovHxuIECI-2z0AdCI-SyB9hqhnovLi5plC-ZH7bjo9F3-2zAysx2GUsNTJhsDmSwqh-L9FAExSMD1SAZRrGyb_c8k-ciPcKhpPdGzwsLvac9SrFyb_Blbpm81-L1gRIjkBxCQj2xb0jStXi"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-secondary uppercase">Unidentified</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">13:58:45</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Unknown Subject</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Entrance Vault • No Badge</p>
+</div>
+</div>
+<!-- Alert Item 3 -->
+<div class="p-4 flex gap-4 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="relative w-16 h-16 rounded overflow-hidden flex-shrink-0 border border-primary/20">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBctaZDFNaUy4_zYWLN3c-wz37DdCBVZwPLa4rAIVth2vv8vPJu3QlbJbsh6lTkEnvFZpURqEi2vtuZVky5w2qEckd65CpbPn5hJfPwmCAFx6UpwwO3eZ5Umwjb64RuoEJrx2vFz60tUKBFtMU6U0rQnyrs0wYOWifM2njTPSmPF7ifj4_o4BfFHQ4-_CZt3I6jSGD_VEFJBq98C7FjPmGdm1MOQK3S4Q_CF5lhqPoLHgUKO4nQzjq83aISYHRV_ctSyuRzp89f162E"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-primary uppercase">Authorized</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">13:45:22</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Sarah Jenkins</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">IT Support • Data Room 2</p>
+</div>
+</div>
+</div>
+<button class="w-full py-3 font-label-md text-label-md text-primary hover:bg-primary/10 transition-colors uppercase tracking-widest border-t border-white/5">
+                    View Alert History
+                </button>
+</div>
+<!-- Active Camera Feeds Grid -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Camera Feed 1 -->
+<div class="glass rounded-xl overflow-hidden relative group aspect-video">
+<div class="absolute top-3 left-3 z-20 flex items-center gap-2">
+<div class="bg-error px-2 py-0.5 rounded text-[9px] font-bold text-on-error uppercase flex items-center gap-1">
+<div class="w-1 h-1 bg-white rounded-full pulse"></div> LIVE
+                        </div>
+<span class="font-label-md text-label-md bg-black/60 px-2 py-0.5 rounded text-white backdrop-blur-md border border-white/10 uppercase">CAM-01_NORTH_GATE</span>
+</div>
+<div class="absolute top-3 right-3 z-20">
+<span class="font-label-sm text-label-sm text-white/70 bg-black/40 px-2 rounded backdrop-blur-sm">60 FPS | 4K | 12Mbps</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU8teehY-VxQjrL0W98c37fvPI-8lDHVUJrJpqgcH-bIDNVaXpCwNwuJr3-9mHKun0hQST4XxRYjyYXVj_SFbztxa6ztfJvVqNB8j_9ritG1XekiN7kZw3gFKcFD9fTqHzx3Bz_EBQfEc5q_x0DWJl3sw4YlTKldQ3IYw2VLUDMlNpHBP_YWzgAYrm-0d2vv4sGzel4ninOQFlew2wlxpqj9YWkRd1DMQ5UvUe4vuNkzJb8SyXgjclQ15xx_VIgI2QTFMi-qQmd0AN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+<!-- Recognition Brackets -->
+<div class="absolute top-[40%] left-[30%] w-24 h-24 border-2 border-primary rounded-sm pointer-events-none">
+<div class="absolute -top-6 left-0 bg-primary text-on-primary text-[10px] px-1 font-bold">VEHICLE DETECTED</div>
+</div>
+</div>
+<!-- Camera Feed 2 -->
+<div class="glass rounded-xl overflow-hidden relative group aspect-video">
+<div class="absolute top-3 left-3 z-20 flex items-center gap-2">
+<div class="bg-error px-2 py-0.5 rounded text-[9px] font-bold text-on-error uppercase flex items-center gap-1">
+<div class="w-1 h-1 bg-white rounded-full pulse"></div> LIVE
+                        </div>
+<span class="font-label-md text-label-md bg-black/60 px-2 py-0.5 rounded text-white backdrop-blur-md border border-white/10 uppercase">CAM-04_LOBBY_RECP</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy8VNLwGDCpzrWmzkiKR49FGb4P5HjCNnb1JVQpTIwNlLmGR0qZy_1GuRSSJTtNoTEXvOg3Ljy-PZ0rEQBpDlUPqFI9N2Uj1wIkvbE6b9xBIdqk1sr8bQJn41hbiZFlk3FbDHU1zWF7DRn80YArJNT6DddNbo8cz5RRSWiD7SrpeUPCNWMrnKXPlvIsgdkwABQY_PxMvkCNhvrEabB3UatovVhzBycFd7Ja7LnL7sQwJGiwLlaBvVyIOXIUqvDOJ8YYJR8RsFxtGtP"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+</div>
+<!-- Camera Feed 3 -->
+<div class="glass rounded-xl overflow-hidden relative group aspect-video">
+<div class="absolute top-3 left-3 z-20 flex items-center gap-2">
+<div class="bg-error px-2 py-0.5 rounded text-[9px] font-bold text-on-error uppercase flex items-center gap-1">
+<div class="w-1 h-1 bg-white rounded-full pulse"></div> LIVE
+                        </div>
+<span class="font-label-md text-label-md bg-black/60 px-2 py-0.5 rounded text-white backdrop-blur-md border border-white/10 uppercase">CAM-07_SERVER_RM</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDU_eZ4riLu7iKIakWGY8S3YtPIqybr8hmJG9gy043wHpxXpQkUCT7QMuJjgiENPh7w-WQdPJl-ohiEl_POpNlY2WH5Pw5x5CVyt3CAT-wgW6ah-t3WL4JQTvTfigmq0a4cGqOmK5gb0lYwQ636RR_oiCoJZXHs69-yASbPUwaTqtRegXNiSGFnO7h6EVFuGwQbtxaKDikXNmG5KXtXQ-AwfSEAZoabmbYGR29wAX9Vio4kGyHSyfMH2HfwJpXZZ-33yppIY84aKAI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+</div>
+<!-- Camera Feed 4 -->
+<div class="glass rounded-xl overflow-hidden relative group aspect-video">
+<div class="absolute top-3 left-3 z-20 flex items-center gap-2">
+<div class="bg-error px-2 py-0.5 rounded text-[9px] font-bold text-on-error uppercase flex items-center gap-1">
+<div class="w-1 h-1 bg-white rounded-full pulse"></div> LIVE
+                        </div>
+<span class="font-label-md text-label-md bg-black/60 px-2 py-0.5 rounded text-white backdrop-blur-md border border-white/10 uppercase">CAM-02_PARKING_P1</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY_wB3hoPv-mHJ4ZOsT9BcAYBc1RdBTKRaMyoWyw8URJPZHZffX1gYBtbxx4WYCeoDyBDKniP0nDDhvUFua1cWwiqVwHDQrA4PZhz3QJzT5aUSumoTLurewZG5Nx04PY29QXhHSSFRePqQqvisMHgbpxwBAmnuq5pv1Y82u62uLq1N9F2buosgLIw7ABRBg448VzvW2vPD2zpMmv9U3qxUUOyjlkaIsnArny68R6esHeAfnmqaLrRlXlCeiXDw-JVFnLSBxQFfhe_o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+</div>
+</div>
+<!-- Stats & Mini Graph Widgets -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-4">
+<div class="glass p-5 rounded-xl">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-label-md text-label-md uppercase text-on-surface-variant">Data Throughput</h4>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="show_chart">show_chart</span>
+</div>
+<div class="h-16 w-full flex items-end gap-1 mb-2">
+<div class="flex-1 bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[80%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/40 h-[95%] rounded-t-sm animate-pulse"></div>
+<div class="flex-1 bg-primary/20 h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary/20 h-[40%] rounded-t-sm"></div>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">1.4 GB/s <span class="text-label-sm text-primary">+12%</span></p>
+</div>
+<div class="glass p-5 rounded-xl border-l-4 border-secondary">
+<div class="flex items-center gap-3">
+<div class="bg-secondary/10 p-2 rounded">
+<span class="material-symbols-outlined text-secondary" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-secondary uppercase">System Alert</p>
+<p class="font-body-md text-body-md text-on-surface">Storage at 85% capacity in Cluster 4.</p>
+</div>
+</div>
+</div>
+<div class="glass p-5 rounded-xl flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Uptime</p>
+<p class="font-headline-md text-headline-md text-on-surface">184d 12h</p>
+</div>
+<div class="w-12 h-12 rounded-full border-4 border-primary/20 border-t-primary animate-[spin_3s_linear_infinite]"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface/70 backdrop-blur-xl border-t border-white/10 z-50">
+<div class="flex flex-col items-center justify-center text-primary font-bold active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-label-sm text-label-sm">Live</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="face">face</span>
+<span class="font-label-sm text-label-sm">People</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</div>
+</nav>
+<!-- FAB for Desktop Only Context (e.g. Quick Report) -->
+<button aria-label="Quick Report" class="hidden lg:flex fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full items-center justify-center shadow-lg hover:scale-110 active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined" data-icon="add_moderator" style="font-variation-settings: 'FILL' 1;">add_moderator</span>
+</button>
+<script>
+        // Simple interactive clock or counter simulation
+        const updateConf = () => {
+            const conf = document.querySelector('.font-headline-md.text-primary');
+            if(conf) {
+                const val = (99 + Math.random() * 0.9).toFixed(1);
+                // Selective update to avoid flickering
+                if(Math.random() > 0.8) {
+                    conf.innerText = val + '%';
+                }
+            }
+        };
+        setInterval(updateConf, 2000);
+        
+        // Add subtle hover effects to camera cards
+        document.querySelectorAll('.glass.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(173, 198, 255, 0.4)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+            });
+        });
+    </script>
+</body></html>
